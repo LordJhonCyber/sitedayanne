@@ -1,0 +1,141 @@
+
+/* ================================
+   Estilos principais - Dayanne Melo | Psicologia
+   Paleta: olive escuro #4B5D3A, olive #5A6B4B, olive claro #8FA37A, fundo #F4EFE7
+   Tipos: Lora (títulos), Inter (texto)
+================================ */
+:root{
+  --olive-900:#4B5D3A;
+  --olive-700:#5A6B4B;
+  --olive-500:#8FA37A;
+  --bg:#F4EFE7;
+  --bg-rgb:244,239,231;
+  --text:#2B2B2B;
+  --white:#FFFFFF;
+  --lilac:#b19cd9;
+  --lilac-rgb:177,156,217;
+  --gold:#ffd700;
+  --gold-rgb:255,215,0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--text); background:var(--bg);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  line-height:1.6;
+}
+.container{width:min(1100px, 92%); margin-inline:auto}
+
+/* Nav */
+.site-header{position:sticky;top:0;background:rgba(var(--bg-rgb),.9);backdrop-filter:saturate(180%) blur(6px); z-index:10; border-bottom:1px solid rgba(var(--olive-500),.3)}
+.nav{display:flex;align-items:center;justify-content:space-between; padding:.8rem 0}
+.brand{font-family:'Lora',serif; font-weight:700; color:var(--olive-900); text-decoration:none; font-size:1.25rem; display:flex; align-items:center;}
+.logo{height:40px; margin-right:10px; border-radius:50%;}
+.nav-links{list-style:none;display:flex;gap:1rem; padding:0;margin:0}
+.nav a{color:var(--olive-900);text-decoration:none}
+.btn{display:inline-block;padding:.75rem 1rem;border-radius:10px;background:linear-gradient(135deg, var(--lilac), var(--gold));color:var(--white);text-decoration:none;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.btn:hover{transform:scale(1.05);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.btn-outline{border:2px solid var(--olive-700); color:var(--olive-700); background:transparent}
+.btn-ghost{background:transparent;color:var(--olive-900);border:1px solid #d7d3ca}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center; padding:3.2rem 0}
+.hero-text h1{font-family:'Lora',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--olive-900)}
+.hero-text .accent{color:var(--lilac); font-weight:700;}
+.hero-text p{max-width:60ch}
+.cta-group{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.hero-media img{width:100%;border-radius:18px;box-shadow:0 8px 24px rgba(75,93,58,.25);border:4px solid var(--lilac)}
+
+/* Sobre */
+.sobre-content{display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.profile-img{border-radius:50%;width:200px;height:200px;object-fit:cover;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+
+/* Sections */
+section{padding:2.5rem 0}
+section h2{font-family:'Lora',serif;color:var(--olive-900);font-size:2rem;margin:0 0 1rem}
+
+/* Serviços */
+.servicos{background:linear-gradient(180deg, rgba(var(--lilac-rgb),.1), rgba(var(--gold-rgb),.1));}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{background:var(--white);border-radius:14px;padding:1.25rem;box-shadow:0 6px 20px rgba(var(--lilac-rgb),.1); border-left:4px solid var(--lilac);}
+.card:hover{transform:translateY(-5px); box-shadow:0 10px 30px rgba(var(--lilac-rgb),.2);}
+.card .icon{font-size:1.6rem}
+.card h3{margin:.5rem 0;color:var(--olive-900)}
+
+/* Contato */
+.contact-list{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.5rem}
+.cta-inline{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* Galeria */
+.galeria{background:var(--bg); padding:3rem 0}
+.galeria-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:1.5rem}
+.gallery-item{text-align:center;transition:all 0.3s ease}
+.gallery-item:hover{transform:translateY(-5px)}
+.galeria-img{width:100%;height:250px;object-fit:cover;border-radius:14px;box-shadow:0 4px 16px rgba(var(--lilac-rgb),.15);border:3px solid var(--lilac);transition:all .3s ease}
+.galeria-img:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(var(--lilac-rgb),.3)}
+
+
+/* Footer */
+.site-footer{border-top:1px solid rgba(var(--olive-500),.3); padding:1rem 0; background:var(--bg)}
+.footer-grid{display:flex;justify-content:space-between;align-items:center}
+.footer-grid a{color:var(--olive-700)}
+
+/* Animações futuristas */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px var(--lilac); }
+  50% { box-shadow: 0 0 20px var(--lilac), 0 0 30px var(--gold); }
+  100% { box-shadow: 0 0 5px var(--lilac); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn:hover {
+  animation: pulse 1s infinite;
+}
+
+.btn:focus {
+  animation: glow 2s infinite;
+}
+
+/* Cursor personalizado */
+* {
+  cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><text y="20" font-size="20" fill="%23b19cd9">🦋</text></svg>') 12 12, auto;
+}
+
+/* Lightbox (Tela Cheia) */
+.lightbox {
+  display: none; 
+  position: fixed; 
+  z-index: 2000; 
+  left: 0; top: 0; 
+  width: 100%; height: 100%; 
+  background-color: rgba(0,0,0,0.9); 
+  justify-content: center; 
+  align-items: center; 
+  flex-direction: column;
+}
+.lightbox-content {
+  max-width: 90%; 
+  max-height: 80vh; 
+  border-radius: 8px; 
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  animation: pulse 0.5s;
+}
+.close { position: absolute; top: 20px; right: 35px; color: #fff; font-size: 40px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.close:hover { color: var(--lilac); }
+#caption { margin-top: 10px; color: #ccc; text-align: center; font-family: 'Inter', sans-serif; }
